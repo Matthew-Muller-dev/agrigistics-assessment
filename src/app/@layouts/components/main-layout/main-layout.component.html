@@ -1,0 +1,63 @@
+<div class="main-layout__container">
+    <app-card 
+        class="main-layout__sidebar"
+        [hasRadius]="false"
+        [fillParentHeight]="true"
+        [cardPadding]="cardPaddings.small"
+    >
+        <div header>
+            <img 
+                src="logo.svg" 
+                alt="Agristics Logo"
+            >
+        </div>
+
+        @for (menuItem of menuItems(); track $index) {
+            <ng-component 
+                [ngTemplateOutlet]="menuItemTemplate" 
+                [ngTemplateOutletContext]="{ menuItem: menuItem }"
+            />
+        }
+
+    </app-card>
+
+    <div class="main-layout__content">
+        <ng-content />
+    </div>
+
+    <app-card
+        [hasBorder]="false"
+        [hasRadius]="false"
+        [isTransparent]="true"
+    >
+        <div header>
+            <ng-component 
+                [ngTemplateOutlet]="menuItemTemplate" 
+                [ngTemplateOutletContext]="{ menuItem: secondaryMenuItems()[0] }"
+            />
+        </div>
+
+        <div>
+            @for (menuItem of secondaryMenuItems() | slice:1; track $index) {
+                <ng-component 
+                    [ngTemplateOutlet]="menuItemTemplate" 
+                    [ngTemplateOutletContext]="{ menuItem: menuItem }"
+                />
+            }
+        </div>
+    </app-card>
+</div>
+
+<ng-template #menuItemTemplate let-menuItem="menuItem">
+    <button
+        class="agri__fab agri__button--text-primary main-layout__sidebar-item"
+    >
+        @if(menuItem.icon){
+            <span class="material-icons">{{ menuItem.icon }}</span>
+        }
+        @if(menuItem.label){
+            <span class="agri__label-button-small">{{ menuItem.label }}</span>
+        }
+
+    </button>
+</ng-template>

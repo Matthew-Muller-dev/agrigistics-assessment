@@ -1,0 +1,63 @@
+//Giving a custom name to the style so that it doesn't override packages with table styles
+table.agri_table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+
+    td, th {
+        padding: 1rem 0.5rem;
+    }
+
+    th {
+        @extend .agri__label-regular-medium;
+        text-align: left;
+
+        &.sortable {
+            .material-icons {
+                font-size: 1rem !important;
+                vertical-align: middle;
+                margin-left: 0.5rem;
+                color: $primary-800;
+            }
+            cursor: pointer;
+        }
+    }
+
+    
+    tbody tr {
+        &:hover {
+            background-color: $primary-50;
+            cursor: pointer;
+        }
+
+        td {
+            @extend .agri__body-regular-medium;
+            border: solid 1px $gray-100;
+            border-style: none none solid none;
+
+            &:last-child {
+                border-right-style: solid;
+            }
+
+            &:first-child { 
+                border-left-style: solid; 
+            }
+        }
+
+        &:first-child {
+            td{
+                border-top-style: solid;
+                &:first-child { border-top-left-radius: 10px; }
+                &:last-child { border-top-right-radius: 10px; }
+            }
+        }
+
+        &:last-child {
+            td{
+                &:first-child { border-bottom-left-radius: 10px; }
+                &:last-child { border-bottom-right-radius: 10px; }
+            }
+        }
+    }
+}
+ 

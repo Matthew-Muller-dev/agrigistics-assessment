@@ -1,0 +1,28 @@
+<div 
+    class="card__container"
+    [ngClass]="{
+        'card__border': hasBorder(),
+        'card__radius': hasRadius(),
+        'card__container--transparent': isTransparent(),
+        'card__height--fill': fillParentHeight() && !hasBorder(),
+        'card__height--border-fill': fillParentHeight() && hasBorder()
+    }"
+>
+    <div class="card__section card__header">
+        <ng-content select="[header]"/>
+    </div>
+
+    <div 
+        class="card__section card__body"
+        [ngClass]="{
+            'card__body--larger': cardPadding() === cardPaddings.large,
+            'card__body--small': cardPadding() === cardPaddings.small,
+        }"
+    >
+        <ng-content />
+    </div>
+
+    <div class="card__section">
+        <ng-content select="[footer]"/>
+    </div>
+</div>

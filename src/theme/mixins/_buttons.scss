@@ -1,0 +1,64 @@
+@use 'sass:color';
+@use '../variables.scss' as *;
+
+/// Mixin for button color variants
+/// @param {String} $variant - 'filled' | 'outlined' | 'text'
+/// @param {Color} $bgColor - the background color (e.g., $primary)
+/// @param {Color} $color - the main color (e.g., $primary) defaults to $white
+@mixin button-color($variant, $bgColor, $color: $white, $hoverBgColor: null, $hoverColor: null) {
+  @if $variant == 'filled' {
+    background-color: $bgColor;
+    color: $color;
+    border: none;
+
+    &:hover {
+      @if($hoverColor != null) {
+        color: $hoverColor;
+      } @else {
+        color: $color;
+      }
+
+      @if($hoverBgColor != null) {
+        background-color: $hoverBgColor;
+      } @else {
+        background-color: $bgColor;
+      }
+    }
+  }
+
+  @else if $variant == 'outlined' {
+    background-color: $color;
+    color: $bgColor;
+    border: 1px solid $bgColor;
+
+    &:hover {
+      background-color: $bgColor;
+      border: 1px solid $bgColor;
+      color: $color;
+    }
+  }
+
+  @else if $variant == 'text' {
+    background-color: transparent;
+    color: $color;
+    border: none;
+
+    &:hover {
+      @if($hoverColor != null) {
+        color: $hoverColor;
+      } @else {
+        color: $color;
+      }
+
+      @if($hoverBgColor != null) {
+        background-color: $hoverBgColor;
+      } @else {
+        background-color: $bgColor;
+      }
+    }
+  }
+
+  @else {
+    @warn "Unknown button variant `#{$variant}`.";
+  }
+}

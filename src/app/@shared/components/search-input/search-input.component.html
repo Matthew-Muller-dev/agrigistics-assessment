@@ -1,0 +1,10 @@
+
+  <div class="search-input__container">
+    <span class="material-icons">search</span>
+    <input 
+      type="text" 
+      class="search-input__field agri__m3-body-large"
+      [placeholder]="placeholder()"
+      (input)="searchSubject.next($event.target.value)"
+    />
+  </div>

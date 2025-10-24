@@ -1,0 +1,248 @@
+
+    <div class="dashboard__container">
+        <app-card
+            class="dashboard__overview"
+            [hasBorder]="false"
+            [fillParentHeight]="true"
+        >
+            <div 
+                header
+                class="dashboard__overview-header-container"
+            >
+                <div class="dashboard__overview-user-arrow-container">
+                    <span class="material-icons dashboard__overview-header-arrow">arrow_back</span>
+                    <div 
+                        class="agri__title-bold-large dashboard__overview-header-user"
+                    >
+                        {{ dashboardResource.value()?.name}}
+                    </div>
+                </div>
+
+                <div>
+                    <div class="dashboard__overview-number-team-container">
+                        <div class="dashboard__overview-sub-header-container dashboard__overview-number-container">
+                            <div class="agri__label-regular-medium">No.</div>
+                            <div class="agri__label-bold-medium">{{ dashboardResource.value()?.number }}</div>
+                        </div>
+                        <div class="dashboard__overview-sub-header-container dashboard__overview-team-container">
+                            <div class="agri__label-regular-medium">Team</div>
+                            <div class="agri__label-bold-medium">{{ dashboardResource.value()?.team }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="agri__body-bold-large dashboard__overview-title">
+                Overview
+            </div>
+            <div class="dashboard__overview-earnings-container">
+                <app-card [cardPadding]="cardPaddings.large">
+                    <div class="dashboard__overview-earnings-items-container">
+
+                    </div>
+                    <ng-component 
+                        [ngTemplateOutlet]="earningsOverviewRow"
+                        [ngTemplateOutletContext]="{
+                            containerClass: 'dashboard__overview-earnings-item',
+                            btnClass: 'agri__fab--secondary',
+                            btnIcon: 'trending_up',
+                            label: 'Total Earnings',
+                            value: dashboardResource.value()?.totalEarnings
+                        }"
+                    />
+
+                    <ng-component 
+                        [ngTemplateOutlet]="earningsOverviewRow"
+                        [ngTemplateOutletContext]="{
+                            containerClass: 'dashboard__overview-earnings-item',
+                            btnClass: 'agri__fab--danger',
+                            btnIcon: 'trending_down',
+                            label: 'Total Deductions',
+                            value: dashboardResource.value()?.totalDeductions
+                        }"
+                    />
+
+                    <ng-component 
+                        [ngTemplateOutlet]="earningsOverviewRow"
+                        [ngTemplateOutletContext]="{
+                            btnClass: 'agri__fab--primary',
+                            btnIcon: 'account_balance',
+                            label: 'Net Total',
+                            value: dashboardResource.value()?.netTotal
+                        }"
+                    />
+                </app-card>
+
+                <app-card [cardPadding]="cardPaddings.large">
+                    <ng-component 
+                        [ngTemplateOutlet]="earningsOverviewRow"
+                        [ngTemplateOutletContext]="{
+                            containerClass: 'dashboard__overview-earnings-item',
+                            btnClass: 'agri__button--tonal-secondary',
+                            btnIcon: 'description',
+                            label: 'UIF',
+                            value: dashboardResource.value()?.uif
+                        }"
+                    />
+
+                    <ng-component 
+                        [ngTemplateOutlet]="earningsOverviewRow"
+                        [ngTemplateOutletContext]="{
+                            containerClass: 'dashboard__overview-earnings-item',
+                            btnClass: 'agri__button--tonal-secondary',
+                            btnIcon: 'payments',
+                            label: 'PAYE',
+                            value: dashboardResource.value()?.paye
+                        }"
+                    />
+
+                    <ng-component 
+                        [ngTemplateOutlet]="earningsOverviewRow"
+                        [ngTemplateOutletContext]="{
+                            btnClass: 'agri__button--tonal-secondary',
+                            btnIcon: 'point_of_sale',
+                            label: 'Total',
+                            value: (dashboardResource.value()?.uif || 0) + (dashboardResource.value()?.paye || 0)
+                        }"
+                    />
+                </app-card>
+            </div>
+        </app-card>
+
+        <app-card
+            class="dashboard__earnings"
+            [hasBorder]="false"
+            [fillParentHeight]="true"
+        >
+            <div 
+                header
+                class="dashboard__earnings-header-container"
+            >
+                <app-search-input 
+                    class="dashboard__earnings-search"
+                    (search)="onSearch($event)"
+                />
+                <div class="dashboard__earnings-btn-container">
+                    <button class="agri__button agri__button--outlined-secondary">Secondary</button>
+                    <div class="dashboard__earnings-btn-divider"></div>
+                    <button class="agri__button agri__button--filled-primary">Primary</button>
+                </div>
+            </div>
+            <div>
+                <table class="agri_table">
+                    <thead>
+                        <tr>
+                            <th class="dashboard__earnings-table-col--warning"></th>
+                            <th class="dashboard__earnings-table-col--name sortable" (click)="onSort('name')">
+                                Name 
+                                <ng-template 
+                                    [ngTemplateOutlet]="sortableHeader"
+                                    [ngTemplateOutletContext]="{ column: 'name' }"
+                                />
+                            </th>
+                            <th class="dashboard__earnings-table-col--description sortable" (click)="onSort('description')">
+                                Description
+                                <ng-template 
+                                    [ngTemplateOutlet]="sortableHeader"
+                                    [ngTemplateOutletContext]="{ column: 'description' }"
+                                />
+                            </th>
+                            <th class="dashboard__earnings-table-col--type sortable" (click)="onSort('type')">
+                                Type
+                                <ng-template 
+                                    [ngTemplateOutlet]="sortableHeader"
+                                    [ngTemplateOutletContext]="{ column: 'type' }"
+                                />
+                            </th>
+                            <th class="dashboard__earnings-table-col--quantity sortable" (click)="onSort('quantity')">
+                                Quantity
+                                <ng-template 
+                                    [ngTemplateOutlet]="sortableHeader"
+                                    [ngTemplateOutletContext]="{ column: 'quantity' }"
+                                />
+                            </th>
+                            <th class="dashboard__earnings-table-col--rate sortable" (click)="onSort('rate')">
+                                Rate
+                                <ng-template 
+                                    [ngTemplateOutlet]="sortableHeader"
+                                    [ngTemplateOutletContext]="{ column: 'rate' }"
+                                />
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                         @if(earningsTableData()){
+                            @for(earning of earningsTableData(); track earning){
+                                <tr>
+                                    <td class="dashboard__earnings-table-col--warning">
+                                        @if(earning.hasError){
+                                            <span class="material-icons">error</span>
+                                        }
+                                    </td>
+                                    <td class="dashboard__earnings-table-col--name">{{ earning.name }}</td>
+                                    <td class="dashboard__earnings-table-col--description">{{ earning.description }}</td>
+                                    <td class="dashboard__earnings-table-col--type">{{ earning.type }}</td>
+                                    <td class="dashboard__earnings-table-col--quantity">{{ earning.quantity }}</td>
+                                    <td class="dashboard__earnings-table-col--rate">
+                                        @if(earning.rate){
+                                            R{{ earning.rate | number:'1.2-2' }}
+                                        }
+                                        @else {
+                                            --
+                                        }
+
+                                    </td>
+                                    <td>
+                                        <div class="dashboard__earnings-btn-container dashboard__earnings-table-col--actions">
+                                            <button 
+                                                class="agri__button agri__button--action agri__button--filled-primary"
+                                            >
+                                                <span class="material-icons">mode_edit</span>
+                                            </button>
+                                            <button class="agri__button agri__button--action agri__button--filled-danger">
+                                                <span class="material-icons">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                         }
+                         @else {
+                            <div>loading ....</div>
+                         }
+                    </tbody>
+                </table>
+            </div>
+        </app-card>
+    </div>
+
+
+<ng-template 
+    #earningsOverviewRow
+    let-containerClass="containerClass"
+    let-btnClass="btnClass" 
+    let-btnIcon="btnIcon"
+    let-label="label"
+    let-value="value"
+>
+    <div [class]="'dashboard__overview-earnings-row-container ' + containerClass">
+        <button class="agri__fab--mini dashboard__overview-badge {{ btnClass }}">
+            <span class="material-icons">{{ btnIcon }}</span>
+        </button>
+        <div>
+            <div class="agri__label-regular-small">{{ label }}</div>
+            <div class="agri__body-bold-large">R {{ value | number: '1.2-2' }}</div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template 
+    #sortableHeader 
+    let-column="column"
+>
+    @let sortDirection = searchSortRequest() | tableSortDirection :column;
+    @if(sortDirection){ 
+        <span class="material-icons">{{ sortDirection }}</span> 
+
+    }
+</ng-template>

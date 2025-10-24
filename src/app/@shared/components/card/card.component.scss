@@ -1,0 +1,51 @@
+@use 'theme/variables' as *;
+
+.card {
+  &__container {
+    background-color: $white;
+
+    &--transparent {
+      background-color: transparent;
+    }
+  }
+
+  &__height {
+    &--fill {
+      height: 100%;
+    }
+
+    &--border-fill {
+      height: calc(100% - 2px);
+    }
+  }
+
+  &__radius {
+    border-radius: 1rem;
+  }
+
+  &__border {
+    border: 1px solid $gray-100;
+  }
+
+  &__section:empty {
+    display: none;
+  }
+
+  &__header {
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid $gray-100;
+  }
+
+  &__body {
+    padding: 1rem 0.5rem;
+
+
+    &--larger {
+      padding: 1rem;
+    }
+
+    &--small {
+      padding: 0.5rem 0.5rem;
+    }
+  }
+}

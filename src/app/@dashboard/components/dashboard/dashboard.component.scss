@@ -1,0 +1,149 @@
+@use 'theme/variables' as *;
+
+.dashboard {
+    &__container {
+        display: flex;
+        gap: 0.5rem;
+        height: 100%;
+    }
+
+    &__overview {
+        width: 20rem;
+
+        &-badge {
+            pointer-events: none;
+        }
+
+        &-title {
+            padding-inline: 1rem;
+        }
+
+        &-header-container {
+            display: flex;
+            gap: 0.25rem;
+            width: 100%;
+            flex-direction: column;
+        }
+
+        &-number-team-container {
+            display: flex;
+            padding-left: 3rem;
+        }
+
+        &-number-container {
+            width: 6rem;
+        }
+
+        &-team-container {
+            flex: 1;
+        }
+
+        &-sub-header-container {
+            display: flex;
+            gap: 0.188rem;
+            flex-direction: column;
+        }
+
+        &-user-arrow-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1; // Allow this container to grow
+            min-width: 0;
+        }
+
+        &-header-arrow {
+            font-weight: 400;
+            font-size: 1.5rem;
+            line-height: 100%;
+            letter-spacing: 0%;
+            text-align: center;
+            padding: 0.375rem;
+            color: $gray-600;
+        }
+
+        &-header-user {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+
+        &-earnings-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        &-earnings-item {
+            margin-bottom: 1rem;
+        }
+
+        &-earnings-row-container {
+            display: flex;
+            justify-content: space-between;
+            text-align: end;
+        }
+    }
+
+    &__earnings {
+        flex: 1;
+
+        &-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-inline: 1rem;
+        }
+
+        &-search {
+            width: 22rem;
+        }
+
+        &-btn-divider {
+            width: 1px;
+            height: 2.25rem;
+            background-color: $gray-100;
+        }
+
+        &-btn-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        &-table-col {
+            &--name {
+                width: 15rem;
+            }
+
+            &--description {
+                width: 25rem;
+            }
+
+            &--type-quanity {
+                width: 8rem;
+            }
+
+            &--rate {
+                width: 7rem;
+                text-align: right;
+            }
+            
+            &--warning {
+                max-width: 3rem;
+                text-align: center;
+                .material-icons {
+                    font-size: 1.125rem;
+                    line-height: 100%;
+                    vertical-align: middle;
+                }
+            }
+
+            &--actions{
+               justify-content: center;
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+.main-layout {
+    &__container {
+        display: flex;
+        gap: 0.5rem;
+        height: 100vh;
+    }
+
+    &__sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+
+        &-item {
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    &__content {
+        flex: 1;
+        padding-top: 0.5rem;
+    }
+}

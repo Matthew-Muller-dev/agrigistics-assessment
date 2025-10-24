@@ -1,0 +1,72 @@
+@use 'theme/mixins/buttons' as btn;
+
+.agri {
+    &__button {
+        padding: 0.688rem 1rem;
+        border-radius: 0.25rem;
+        cursor: pointer;
+        @extend .agri__label-button-large !optional;
+        
+        &--action {
+            padding: 0.25rem 0.5rem;
+            .material-icons {
+                font-size: 1rem;
+                vertical-align: middle;
+            }
+        }
+
+        &--text-primary {
+            @include btn.button-color('text', $secondary-100, $gray-600, null, $primary-500);
+        }
+
+        &--filled-primary {
+            @include btn.button-color('filled', $primary-700, $white, $primary-800, $white);
+        }
+
+        &--filled-secondary {
+            @include btn.button-color('filled', $secondary, $white, $secondary-600, $white);
+        }
+
+        &--filled-danger {
+            @include btn.button-color('filled', $danger, $white, darken($danger, 10%), $white);
+        }
+
+        &--outlined-secondary {
+            @include btn.button-color('outlined', $gray-800, $white);
+        }
+
+        &--tonal-secondary {
+            @include btn.button-color('filled', $secondary-50, $secondary-600);
+        }
+    }
+
+    &__fab {
+        border-radius: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        width: 3.5rem;
+        height: 3.5rem;
+        cursor: pointer;
+
+        &--mini {
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        &--primary {
+            @include btn.button-color('filled', $primary, $white);
+        }
+
+        &--secondary {
+            @include btn.button-color('filled', $secondary, $white);
+        }
+
+        &--danger {
+            @include btn.button-color('filled', $danger, $white);
+        }
+    }
+}

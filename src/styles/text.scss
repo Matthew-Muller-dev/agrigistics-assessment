@@ -1,0 +1,82 @@
+.agri {
+  &__title-bold-large {
+    font-weight: 700;
+    font-size: 1.375rem; // 22px / 16
+    letter-spacing: 0rem; // 0% -> 0
+    vertical-align: middle;
+    color: $black;
+  }
+
+  &__label-regular-medium {
+    font-weight: 400;
+    font-size: 0.75rem; // 12px / 16
+    line-height: 0.875rem; // 14px / 16
+    letter-spacing: 0.03125rem; // 0.5px / 16
+    vertical-align: middle;
+    color: $gray-600;
+  }
+
+  &__label-bold-medium {
+    font-weight: 700;
+    font-size: 0.75rem; // 12px / 16
+    line-height: 0.875rem; // 14px / 16
+    letter-spacing: 0.03125rem; // 0.5px / 16
+    vertical-align: middle;
+    color: $black;
+  }
+
+  &__body-bold-large {
+    font-weight: 700;
+    font-size: 1rem; // 16px / 16
+    line-height: 1.5rem; // 24px / 16
+    letter-spacing: 0.03125rem; // 0.5px / 16
+    color: $black;
+  }
+
+  &__label-regular-small {
+    font-weight: 400;
+    font-size: 0.625rem; // 10px / 16
+    line-height: 0.75rem; // 12px / 16
+    letter-spacing: 0.03125rem; // 0.5px / 16
+    text-align: right;
+    vertical-align: middle;
+    color: $gray-600;
+  }
+
+  &__label-button-small {
+    font-weight: 400;
+    font-size: 0.625rem; // 10px / 16
+    line-height: 0.75rem; // 12px / 16
+    letter-spacing: 0.03125rem; // 0.5px / 16
+    text-align: right;
+    vertical-align: middle;
+    color: $gray-600;
+  }
+
+  &__body-regular-medium {
+    font-weight: 400;
+    font-size: 0.875rem; // 14px / 16
+    line-height: 1.3125rem; // 21px / 16
+    letter-spacing: 0.015625rem; // 0.25px / 16
+    vertical-align: middle;
+    color: $gray-700;
+  }
+
+  &__m3-body-large {
+    font-weight: 400;
+    font-size: 1rem; // 16px / 16
+    line-height: 1.5rem; // 24px / 16
+    letter-spacing: 0.03125rem; // 0.5px / 16
+    vertical-align: middle;
+    color: $gray-800;
+  }
+
+  &__label-button-large {
+      font-weight: 500;
+      font-size: 0.875rem;
+      line-height: 1rem;
+      letter-spacing: 0.00625rem;
+      text-align: center;
+      vertical-align: middle;
+  }
+}
